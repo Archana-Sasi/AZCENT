@@ -35,6 +35,13 @@ import Linux from "./Linux";
 import LowDiskSpaceHosts from "./LowDiskSpaceHosts";
 import MissingHosts from "./MissingHosts";
 import More from "./More";
+import {
+  ChartNoAxesColumnIncreasing,
+  Monitor,
+  Package,
+  ShieldCheck,
+  SlidersHorizontal,
+} from "./Navigation";
 import Pencil from "./Pencil";
 import Pending from "./Pending";
 import Pin from "./Pin";
@@ -91,6 +98,11 @@ export const ICON_MAP = {
   "abm-issue-hosts": ABMIssueHosts,
   info: Info,
   more: More,
+  monitor: Monitor,
+  "sliders-horizontal": SlidersHorizontal,
+  package: Package,
+  "chart-no-axes-column-increasing": ChartNoAxesColumnIncreasing,
+  "shield-check": ShieldCheck,
   plus: Plus,
   policy: Policy,
   query: Query,

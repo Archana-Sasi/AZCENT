@@ -1,11 +1,10 @@
 import classnames from "classnames";
-import React, { useContext, useState, useEffect } from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router";
 
+import ascentLogo from "assets/images/ascent-logo.png";
 import CustomLink from "components/CustomLink";
 import Icon from "components/Icon";
-// @ts-ignore
-import OrgLogoIcon from "components/icons/OrgLogoIcon";
 import LinkWithContext from "components/LinkWithContext";
 import TooltipWrapper from "components/TooltipWrapper";
 import { AppContext } from "context/app";
@@ -14,7 +13,6 @@ import { API_ALL_TEAMS_ID, APP_CONTEXT_ALL_TEAMS_ID } from "interfaces/team";
 import { IUser } from "interfaces/user";
 import PATHS from "router/paths";
 import { LEARN_MORE_ABOUT_BASE_LINK } from "utilities/constants";
-import { isDarkMode } from "utilities/theme";
 import { getPathWithQueryParams, QueryParams } from "utilities/url";
 
 import UserMenu from "../UserMenu";
@@ -138,17 +136,6 @@ const SiteTopNav = ({
     isNoAccess,
   } = useContext(AppContext);
 
-  const [darkMode, setDarkMode] = useState(() => isDarkMode());
-
-  useEffect(() => {
-    const onThemeChange = (e: Event) => {
-      setDarkMode((e as CustomEvent).detail.dark);
-    };
-    window.addEventListener("fleet-theme-change", onThemeChange);
-    return () =>
-      window.removeEventListener("fleet-theme-change", onThemeChange);
-  }, []);
-
   const isActiveDetailPage = isDetailPage(currentPath);
   const isActiveGlobalPage = isGlobalPage(currentPath);
 
@@ -165,15 +152,13 @@ const SiteTopNav = ({
 
   const renderNavItem = (navItem: INavItem) => {
     const { name, iconName, withParams } = navItem;
-    const orgLogoURL = darkMode
-      ? config.org_info.org_logo_url_dark_mode
-      : config.org_info.org_logo_url_light_mode;
     const active = navItem.location.regex.test(currentPath);
 
     const navItemBaseClass = "site-nav-item";
 
     const navItemClasses = classnames(`${navItemBaseClass}`, {
       [`${navItemBaseClass}--active`]: active,
+      [`${navItemBaseClass}--brand`]: iconName === "logo",
     });
 
     if (iconName && iconName === "logo") {
@@ -183,9 +168,11 @@ const SiteTopNav = ({
             className={`${navItemBaseClass}__logo-wrapper`}
             to={navItem.location.pathname}
           >
-            <div className={`${navItemBaseClass}__logo`}>
-              <OrgLogoIcon className="logo" src={orgLogoURL} />
-            </div>
+            <img
+              className={`${navItemBaseClass}__brand-logo`}
+              src={ascentLogo}
+              alt="Ascent"
+            />
           </Link>
         </li>
       );
@@ -208,7 +195,18 @@ const SiteTopNav = ({
       // replace to the same url, which triggers a re-render)
       return (
         <li className={navItemClasses} key={`nav-item-${name}`}>
-          <Link to={path} className={`${navItemBaseClass}__link`}>
+          <Link
+            to={path}
+            className={`${navItemBaseClass}__link`}
+            aria-label={name}
+          >
+            {iconName && (
+              <Icon
+                name={iconName}
+                color="static-white"
+                className={`${navItemBaseClass}__icon`}
+              />
+            )}
             <span
               className={`${navItemBaseClass}__name`}
               data-text={navItem.name}
@@ -229,6 +227,13 @@ const SiteTopNav = ({
             currentQueryParams={{ fleet_id: currentQueryParams.fleet_id }}
             to={navItem.location.pathname}
           >
+            {iconName && (
+              <Icon
+                name={iconName}
+                color="static-white"
+                className={`${navItemBaseClass}__icon`}
+              />
+            )}
             <span
               className={`${navItemBaseClass}__name`}
               data-text={navItem.name}
@@ -239,8 +244,16 @@ const SiteTopNav = ({
         ) : (
           <Link
             className={`${navItemBaseClass}__link`}
+            aria-label={name}
             to={navItem.location.pathname}
           >
+            {iconName && (
+              <Icon
+                name={iconName}
+                color="static-white"
+                className={`${navItemBaseClass}__icon`}
+              />
+            )}
             <span
               className={`${navItemBaseClass}__name`}
               data-text={navItem.name}

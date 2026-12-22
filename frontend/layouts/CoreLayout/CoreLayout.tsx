@@ -48,7 +48,7 @@ const CoreLayout = ({ children, router, location }: ICoreLayoutProps) => {
       {shouldShowUnsupportedScreen(location.pathname) && (
         <UnsupportedScreenSize />
       )}
-      <nav className="site-nav-container">
+      <nav className="site-nav-container" aria-label="Primary navigation">
         <SiteTopNav
           config={config}
           currentUser={currentUser}

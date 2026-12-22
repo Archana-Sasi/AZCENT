@@ -1,3 +1,4 @@
+import { IconNames } from "components/icons";
 import { IUser } from "interfaces/user";
 import PATHS from "router/paths";
 import URL_PREFIX from "router/url_prefix";
@@ -5,7 +6,7 @@ import URL_PREFIX from "router/url_prefix";
 export interface INavItem {
   name: string;
   icon?: string;
-  iconName?: string;
+  iconName?: IconNames | "logo";
   location: {
     regex: RegExp;
     pathname: string;
@@ -35,7 +36,7 @@ export default (
     return [];
   }
 
-  const logo = [
+  const logo: INavItem[] = [
     {
       icon: "logo",
       name: "Home",
@@ -50,6 +51,7 @@ export default (
   const navItems: INavItem[] = [
     {
       name: "Hosts",
+      iconName: "monitor",
       location: {
         regex: new RegExp(`^${URL_PREFIX}/hosts/`),
         pathname: PATHS.MANAGE_HOSTS,
@@ -58,6 +60,7 @@ export default (
     },
     {
       name: "Controls",
+      iconName: "sliders-horizontal",
       location: {
         regex: new RegExp(`^${URL_PREFIX}/controls/`),
         pathname: PATHS.CONTROLS,
@@ -75,6 +78,7 @@ export default (
     },
     {
       name: "Software",
+      iconName: "package",
       location: {
         regex: new RegExp(`^${URL_PREFIX}/software/`),
         pathname: PATHS.SOFTWARE_INVENTORY,
@@ -84,6 +88,7 @@ export default (
     },
     {
       name: "Reports",
+      iconName: "chart-no-axes-column-increasing",
       location: {
         regex: new RegExp(`^${URL_PREFIX}/reports/`),
         pathname: PATHS.MANAGE_REPORTS,
@@ -93,6 +98,7 @@ export default (
     },
     {
       name: "Policies",
+      iconName: "shield-check",
       location: {
         regex: new RegExp(`^${URL_PREFIX}/(policies)/`),
         pathname: PATHS.MANAGE_POLICIES,
