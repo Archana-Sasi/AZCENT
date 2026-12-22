@@ -1,8 +1,8 @@
+import ascentLogo from "assets/images/ascent-logo.png";
 import classnames from "classnames";
 import React, { useContext } from "react";
 import { Link } from "react-router";
 
-import ascentLogo from "assets/images/ascent-logo.png";
 import CustomLink from "components/CustomLink";
 import Icon from "components/Icon";
 import LinkWithContext from "components/LinkWithContext";
