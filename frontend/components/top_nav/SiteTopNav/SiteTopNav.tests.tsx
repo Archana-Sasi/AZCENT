@@ -24,6 +24,28 @@ const urlLocation = {
 };
 
 describe("SiteTopNav - component", () => {
+  it("does not render the duplicate sidebar logo", () => {
+    const render = createCustomRenderer({
+      context: {
+        app: {
+          isGlobalAdmin: true,
+        },
+      },
+    });
+
+    render(
+      <SiteTopNav
+        config={createMockConfig()}
+        currentUser={createMockUser()}
+        location={urlLocation}
+        onLogoutUser={noop}
+        onUserMenuItemClick={noop}
+      />
+    );
+
+    expect(screen.queryByAltText("Ascent")).not.toBeInTheDocument();
+  });
+
   it("renders correct navigation for free global admin", () => {
     const render = createCustomRenderer({
       context: {

@@ -1,9 +1,11 @@
 import classNames from "classnames";
 import React, { useContext } from "react";
-import { InjectedRouter } from "react-router";
+import { InjectedRouter, Link } from "react-router";
 
+import ascentLogo from "assets/images/ascent-logo.png";
 import CommandPalette from "components/CommandPalette";
 import SiteTopNav from "components/top_nav/SiteTopNav";
+import UserMenu from "components/top_nav/UserMenu";
 import { AppContext } from "context/app";
 import UnsupportedScreenSize from "layouts/UnsupportedScreenSize";
 import shouldShowUnsupportedScreen from "layouts/UnsupportedScreenSize/helpers";
@@ -23,7 +25,13 @@ interface ICoreLayoutProps {
 }
 
 const CoreLayout = ({ children, router, location }: ICoreLayoutProps) => {
-  const { config, currentUser } = useContext(AppContext);
+  const {
+    config,
+    currentUser,
+    currentTeam,
+    isAnyTeamAdmin,
+    isGlobalAdmin,
+  } = useContext(AppContext);
 
   const onLogoutUser = async () => {
     const { LOGOUT } = paths;
@@ -48,16 +56,36 @@ const CoreLayout = ({ children, router, location }: ICoreLayoutProps) => {
       {shouldShowUnsupportedScreen(location.pathname) && (
         <UnsupportedScreenSize />
       )}
-      <nav className="site-nav-container" aria-label="Primary navigation">
-        <SiteTopNav
-          config={config}
-          currentUser={currentUser}
-          location={location}
-          onLogoutUser={onLogoutUser}
+      <div className="core-header">
+        <Link className="core-header__brand" to={paths.DASHBOARD}>
+          <img
+            className="core-header__brand-logo"
+            src={ascentLogo}
+            alt="AZCENTRIX"
+          />
+          <span className="core-header__brand-name">AZCENTRIX</span>
+        </Link>
+        <UserMenu
+          onLogout={onLogoutUser}
           onUserMenuItemClick={onUserMenuItemClick}
+          currentUser={currentUser}
+          currentTeam={currentTeam}
+          isAnyTeamAdmin={isAnyTeamAdmin}
+          isGlobalAdmin={isGlobalAdmin}
         />
-      </nav>
-      <div className={coreWrapperClassnames}>{children}</div>
+      </div>
+      <div className="core-body">
+        <nav className="site-nav-container" aria-label="Primary navigation">
+          <SiteTopNav
+            config={config}
+            currentUser={currentUser}
+            location={location}
+            onLogoutUser={onLogoutUser}
+            onUserMenuItemClick={onUserMenuItemClick}
+          />
+        </nav>
+        <div className={coreWrapperClassnames}>{children}</div>
+      </div>
     </div>
   );
 };

@@ -15,8 +15,6 @@ import PATHS from "router/paths";
 import { LEARN_MORE_ABOUT_BASE_LINK } from "utilities/constants";
 import { getPathWithQueryParams, QueryParams } from "utilities/url";
 
-import UserMenu from "../UserMenu";
-
 import getNavItems, { INavItem } from "./navItems";
 
 interface ISiteTopNavProps {
@@ -122,8 +120,6 @@ const SiteTopNav = ({
   config,
   currentUser,
   location: { pathname: currentPath, query },
-  onLogoutUser,
-  onUserMenuItemClick,
 }: ISiteTopNavProps): JSX.Element => {
   const {
     currentTeam,
@@ -281,22 +277,16 @@ const SiteTopNav = ({
     return (
       <div className="site-nav-content">
         <ul className="site-nav-left">
-          {userNavItems.map((navItem) => {
-            return renderNavItem(navItem);
-          })}
+          {userNavItems
+            .filter((navItem) => navItem.iconName !== "logo")
+            .map((navItem) => {
+              return renderNavItem(navItem);
+            })}
         </ul>
         <div className="site-nav-right">
           {config.gitops.gitops_mode_enabled && (
             <GitOpsModeIndicator isGlobalAdmin={isGlobalAdmin} />
           )}
-          <UserMenu
-            onLogout={onLogoutUser}
-            onUserMenuItemClick={onUserMenuItemClick}
-            currentUser={currentUser}
-            currentTeam={currentTeam}
-            isAnyTeamAdmin={isAnyTeamAdmin}
-            isGlobalAdmin={isGlobalAdmin}
-          />
         </div>
       </div>
     );
