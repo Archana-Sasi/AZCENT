@@ -22,9 +22,6 @@ defaults:
     # fail-fast using bash -eo pipefail. See https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#exit-codes-and-error-action-preference
     shell: bash
 
-env:
-  AWS_REGION: us-east-2
-  AWS_IAM_ROLE: arn:aws:iam::160035666661:role/github-actions-role
 
 permissions: {}
 
@@ -85,7 +82,7 @@ jobs:
     # Run when discover succeeds (nightly/manual) or is skipped (push/PR).
     if: always() && (needs.discover.result == 'success' || needs.discover.result == 'skipped')
     permissions:
-      id-token: write # for aws-actions/configure-aws-credentials
+    # for aws-actions/configure-aws-credentials
       contents: read # for actions/checkout to fetch code
       security-events: write # for github/codeql-action/upload-sarif to upload SARIF results
     name: Trivy sarif report
@@ -113,10 +110,7 @@ jobs:
         id: sha
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d42e0343502 # v4.0.2
-        with:
-          role-to-assume: ${{env.AWS_IAM_ROLE}}
-          aws-region: ${{ env.AWS_REGION }}
+     
 
       - name: Run Trivy vulnerability scanner in repo mode
         uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
