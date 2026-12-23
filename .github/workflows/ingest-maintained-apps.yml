@@ -15,7 +15,7 @@ permissions: {}
 jobs:
   build:
     permissions:
-      contents: read
+      contents: write
       pull-requests: write    # Required to comment on and close existing PRs
     runs-on: ubuntu-latest
     timeout-minutes: 180
@@ -74,7 +74,7 @@ jobs:
         id: create-pr
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:
-          token: ${{ secrets.FLEET_RELEASE_GITHUB_PAT }}
+          token: ${{ github.token }}
           base: main
           path: fleet
           branch: fma-${{ steps.date.outputs.date }}
@@ -85,7 +85,7 @@ jobs:
 
             Generated automatically with cmd/maintained-apps.
           body: Automated ingestion of latest Fleet-maintained app data.
-          reviewers: allenhouchins
+       
 
       - name: Close Existing PRs
         if: steps.search_pr.outputs.result != '[]'
