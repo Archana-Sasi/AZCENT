@@ -64,9 +64,9 @@ const platformSubNav: IPlatformSubNav[] = [
 interface IPlatformWrapperProps {
   enrollSecret: string;
   onCancel: () => void;
-  certificate: any;
+  certificate?: string;
   isFetchingCertificate: boolean;
-  fetchCertificateError: any;
+  fetchCertificateError: Error | null;
   config: IConfig | null;
 }
 
@@ -444,7 +444,7 @@ const PlatformWrapper = ({
                   <br />
                   {fetchCertificateError ? (
                     <span className={`${baseClass}__error`}>
-                      {fetchCertificateError}
+                      {fetchCertificateError.message}
                     </span>
                   ) : (
                     <Button

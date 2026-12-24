@@ -450,3 +450,14 @@ body.dark-mode .empty-table__image-wrapper {
     fill: #b3b6c1;
   }
 }
+
+// Keep common outlined controls visibly defined in the high-contrast light UI.
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select,
+.react-select__control,
+.Select-control,
+.button--secondary,
+.button--subdued {
+  border-color: var(--ui-control-outline);
+}

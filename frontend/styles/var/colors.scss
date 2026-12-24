@@ -9,7 +9,7 @@
 // ---------------------------------------------------------------------------
 :root {
   // 2025 branding
-  --core-fleet-black: #192147;
+  --core-fleet-black: #000000;
   --core-fleet-green: #009a7d;
   --core-fleet-white: #ffffff;
   // Same RGB as --core-fleet-white with zero alpha. Use as the fade-out
@@ -17,16 +17,17 @@
   // cleanly. The generic `$transparent` is rgba(255, 255, 255, 0) regardless
   // of theme, which leaks white into dark-mode gradients.
   --core-fleet-white-transparent: rgba(255, 255, 255, 0);
-  --ui-fleet-black-75: #515774;
-  --ui-fleet-black-50: #8b8fa2;
+  --ui-fleet-black-75: #000000;
+  --ui-fleet-black-50: #000000;
   --ui-fleet-black-33: #b3b6c1;
   --ui-fleet-black-25: #c5c7d1;
   --ui-fleet-black-10: #e2e4ea;
   --ui-fleet-black-5: #f4f4f6;
 
   // 2025 secondary / interaction colors
-  --ui-fleet-black-75-over: #454c66;
-  --ui-fleet-black-75-down: #3a3e59;
+  --ui-fleet-black-75-over: #000000;
+  --ui-fleet-black-75-down: #000000;
+  --ui-control-outline: #000000;
   --core-fleet-green-over: #00886c;
   --core-fleet-green-down: #00775f;
   --ui-fleet-black-5-down: #f0f1f4;
@@ -120,20 +121,21 @@ body.dark-mode {
   // Surface hierarchy (darkest → lightest):
   //   Base #181a1f → Surface-0 #1e2128 → Surface-1 #252830
   //   → Surface-2 #32363e → Surface-3 #42464f
-  --core-fleet-black: #e2e4ea;
+  --core-fleet-black: #ffffff;
   --core-fleet-green: #00c28b;
   --core-fleet-white: #1a1c21;
   --core-fleet-white-transparent: rgba(26, 28, 33, 0);
-  --ui-fleet-black-75: #bebebf;
-  --ui-fleet-black-50: #87888b;
+  --ui-fleet-black-75: #ffffff;
+  --ui-fleet-black-50: #ffffff;
   --ui-fleet-black-33: #636777;
   --ui-fleet-black-25: #42464f;
   --ui-fleet-black-10: #474c58;
   --ui-fleet-black-5: #25272d;
 
   // Secondary / interaction
-  --ui-fleet-black-75-over: #c5c7d1;
-  --ui-fleet-black-75-down: #d5d7de;
+  --ui-fleet-black-75-over: #ffffff;
+  --ui-fleet-black-75-down: #ffffff;
+  --ui-control-outline: #ffffff;
   --core-fleet-green-over: #01a889;
   --core-fleet-green-down: #02be9c;
   --ui-fleet-black-5-down: #2c2f37;

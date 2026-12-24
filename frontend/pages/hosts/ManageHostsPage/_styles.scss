@@ -1,6 +1,50 @@
 .manage-hosts {
   @include vertical-page-layout;
 
+  // Keep the hosts toolbar controls visually consistent, including controls
+  // that are temporarily disabled when the table has no hosts.
+  .table-container__header-left .manage-hosts__table-actions {
+    .button--secondary {
+      color: $core-fleet-black;
+      border-color: var(--ui-control-outline);
+      background-color: $core-fleet-white;
+    }
+
+    .button--disabled {
+      opacity: 1;
+      filter: none;
+    }
+  }
+
+  .manage-hosts__filter-dropdowns {
+    .Select.dropdown__select,
+    .label-filter-select__control {
+      border-color: var(--ui-control-outline);
+    }
+
+    .Select.dropdown__select:hover:not(.is-disabled) {
+      border-color: var(--ui-control-outline);
+    }
+
+    .label-filter-select__control--is-disabled {
+      opacity: 1;
+    }
+  }
+
+  .table-container__search-input .input-with-icon {
+    border-color: var(--ui-control-outline);
+
+    &:disabled {
+      color: $core-fleet-black;
+      opacity: 1;
+
+      &::placeholder {
+        color: $core-fleet-black;
+        opacity: 1;
+      }
+    }
+  }
+
   &__header-wrap {
     @include normalize-team-header;
   }

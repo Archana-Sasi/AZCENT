@@ -1,19 +1,19 @@
 // Static fallback values (used during SSR or if CSS custom property is missing)
 const STATIC_COLORS = {
   // 2025 branding
-  "core-fleet-black": "#192147",
+  "core-fleet-black": "#000000",
   "core-fleet-green": "#009A7D",
   "core-fleet-white": "#FFFFFF",
-  "ui-fleet-black-75": "#515774",
-  "ui-fleet-black-50": "#8B8FA2",
+  "ui-fleet-black-75": "#000000",
+  "ui-fleet-black-50": "#000000",
   "ui-fleet-black-33": "#B3B6C1",
   "ui-fleet-black-25": "#C5C7D1",
   "ui-fleet-black-10": "#E2E4EA",
   "ui-fleet-black-5": "#F4F4F6",
 
   // 2025 secondary colors
-  "ui-fleet-black-75-over": "#454C66",
-  "ui-fleet-black-75-down": "#3A3E59",
+  "ui-fleet-black-75-over": "#000000",
+  "ui-fleet-black-75-down": "#000000",
   "core-fleet-green-over": "#00886C",
   "core-fleet-green-down": "#00775F",
 

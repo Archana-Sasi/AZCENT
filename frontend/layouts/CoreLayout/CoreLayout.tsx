@@ -1,8 +1,8 @@
+import ascentLogo from "assets/images/ascent-logo.png";
 import classNames from "classnames";
 import React, { useContext } from "react";
 import { InjectedRouter, Link } from "react-router";
 
-import ascentLogo from "assets/images/ascent-logo.png";
 import CommandPalette from "components/CommandPalette";
 import SiteTopNav from "components/top_nav/SiteTopNav";
 import UserMenu from "components/top_nav/UserMenu";

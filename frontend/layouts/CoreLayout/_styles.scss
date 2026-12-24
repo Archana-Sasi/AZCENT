@@ -1,4 +1,9 @@
 .app-wrap {
+  --site-nav-width: 120px;
+  --brand-logo-size: 56px;
+  --brand-logo-offset: 20px;
+  --brand-name-offset: 22px;
+
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -70,12 +75,14 @@
 
 .core-header__brand-logo {
   display: block;
-  width: 36px;
-  height: 36px;
+  width: var(--brand-logo-size);
+  height: var(--brand-logo-size);
+  margin-left: var(--brand-logo-offset);
   object-fit: contain;
 }
 
 .core-header__brand-name {
+  margin-left: var(--brand-name-offset);
   color: #000000;
   font-size: 18px;
   font-weight: $bold;
@@ -91,8 +98,8 @@ body.dark-mode .core-header__brand-name {
 }
 
 .site-nav-container {
-  flex: 0 0 150px;
-  width: 150px;
+  flex: 0 0 var(--site-nav-width);
+  width: var(--site-nav-width);
   min-height: calc(100vh - 70px);
   position: sticky;
   align-self: flex-start;
@@ -105,8 +112,8 @@ body.dark-mode .core-header__brand-name {
   color: rgba(255, 255, 255, 0.82);
 
   @media (max-width: 980px) and (min-width: $break-xs) {
-    flex-basis: 72px;
-    width: 72px;
+    flex-basis: 64px;
+    width: 64px;
   }
 
   // Nav hidden below 768px;
@@ -126,4 +133,13 @@ body.dark-mode .core-header__brand-name {
 
 body.dark-mode .site-nav-container {
   background: #17233a;
+}
+
+@media (max-width: 980px) and (min-width: $break-xs) {
+  .app-wrap {
+    --site-nav-width: 64px;
+    --brand-logo-size: 48px;
+    --brand-logo-offset: -4px;
+    --brand-name-offset: -2px;
+  }
 }
