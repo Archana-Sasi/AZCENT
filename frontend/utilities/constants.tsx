@@ -461,7 +461,7 @@ export const EMPTY_AGENT_OPTIONS = {
 
 export const DEFAULT_EMPTY_CELL_VALUE = "---";
 
-export const DOCUMENT_TITLE_SUFFIX = "Fleet";
+export const DOCUMENT_TITLE_SUFFIX = "Ascent";
 
 // Fields the host summary row (top of the Host details page and My device page)
 // renders. Not every field is shown on both pages: display_name, maintenance_window,

@@ -8,6 +8,7 @@ import LogoOnlyNav from "components/top_nav/LogoOnlyNav";
 interface IAuthenticationFormWrapperProps {
   children: React.ReactNode;
   header?: string;
+  logo?: React.ReactNode;
   headerCta?: React.ReactNode;
   /** Only used on the registration page */
   breadcrumbs?: React.ReactNode;
@@ -19,6 +20,7 @@ const baseClass = "auth-form-wrapper";
 const AuthenticationFormWrapper = ({
   children,
   header,
+  logo,
   headerCta,
   breadcrumbs,
   className,
@@ -27,11 +29,14 @@ const AuthenticationFormWrapper = ({
 
   return (
     <div className="app-wrap">
-      <nav className="site-nav-container">
-        <LogoOnlyNav />
-      </nav>
+      {!logo && (
+        <nav className="site-nav-container">
+          <LogoOnlyNav />
+        </nav>
+      )}
       {breadcrumbs}
       <div className={classNames}>
+        {logo && <div className={`${baseClass}__logo`}>{logo}</div>}
         <Card className={`${baseClass}__card`} paddingSize="xlarge">
           {(header || headerCta) && (
             <div className={`${baseClass}__header-container`}>

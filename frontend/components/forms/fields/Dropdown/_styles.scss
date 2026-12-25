@@ -65,12 +65,12 @@
 
 .Select {
   &.dropdown__select {
-    border: 1px solid $ui-fleet-black-10;
+    border: 1px solid $core-fleet-black;
     border-radius: $border-radius;
 
     &:hover:not(.is-disabled) {
       box-shadow: none;
-      border-color: $ui-fleet-black-50;
+      border-color: $core-fleet-black;
     }
   }
 

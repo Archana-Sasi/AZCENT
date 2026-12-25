@@ -2,6 +2,7 @@ import React, { useState, useEffect, useContext, useCallback } from "react";
 import { useQuery, useQueryClient } from "react-query";
 import { InjectedRouter } from "react-router";
 
+import ascentLogo from "assets/images/ascent-logo.png";
 import AuthenticationFormWrapper from "components/AuthenticationFormWrapper";
 import LoginForm from "components/forms/LoginForm";
 import InfoBanner from "components/InfoBanner";
@@ -37,13 +38,13 @@ interface IStatusMessages {
 
 const statusMessages: IStatusMessages = {
   account_disabled:
-    "Single sign-on is not enabled on your account. Please contact your Fleet administrator.",
-  account_invalid: "You do not have a Fleet account.",
+    "Single sign-on is not enabled on your account. Please contact your Ascent administrator.",
+  account_invalid: "You do not have a Ascent account.",
   org_disabled: "Single sign-on is not enabled for your organization.",
   session_expired:
-    "Your session may have timed out. Please try again. Contact your Fleet administrator if the error persists.",
+    "Your session may have timed out. Please try again. Contact your Ascent administrator if the error persists.",
   error:
-    "There was an error with single sign-on. Please contact your Fleet administrator.",
+    "There was an error with single sign-on. Please contact your Ascent administrator.",
 };
 
 const baseClass = "login-page";
@@ -214,7 +215,10 @@ const LoginPage = ({ router, location }: ILoginPageProps) => {
   }
 
   return (
-    <AuthenticationFormWrapper header="Welcome to Fleet">
+    <AuthenticationFormWrapper
+      header="Welcome to Ascent"
+      logo={<img src={ascentLogo} alt="Ascent logo" />}
+    >
       {location.query.session_expired && (
         <InfoBanner>Your session expired. Log in to continue.</InfoBanner>
       )}

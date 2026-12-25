@@ -180,12 +180,16 @@ export const generateCustomDropdownStyles = (
         cursor: "pointer",
         boxShadow: "none",
         borderRadius: "4px",
-        borderColor: state.isFocused
-          ? COLORS["core-fleet-black"]
-          : COLORS["ui-fleet-black-10"],
+        borderColor:
+          state.isFocused || variant === "table-filter"
+            ? COLORS["core-fleet-black"]
+            : COLORS["ui-fleet-black-10"],
         "&:hover": {
           boxShadow: "none",
-          borderColor: COLORS["ui-fleet-black-50"],
+          borderColor:
+            variant === "table-filter"
+              ? COLORS["core-fleet-black"]
+              : COLORS["ui-fleet-black-50"],
           ".dropdown-wrapper__single-value": {
             color: COLORS["ui-fleet-black-75"],
           },

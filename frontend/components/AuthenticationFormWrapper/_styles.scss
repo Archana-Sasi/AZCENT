@@ -7,6 +7,19 @@
   align-items: center;
   @include gradient-background;
 
+  &__logo {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+
+    img {
+      display: block;
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+    }
+  }
+
   &__card {
     @include vertical-card-layout;
     width: 470px;

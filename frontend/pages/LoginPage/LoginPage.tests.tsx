@@ -78,7 +78,7 @@ describe("LoginPage", () => {
 
     await waitFor(() =>
       expect(notify.error).toHaveBeenCalledWith(
-        "Your session may have timed out. Please try again. Contact your Fleet administrator if the error persists."
+        "Your session may have timed out. Please try again. Contact you Ascent administrator if the error persists."
       )
     );
   });
